@@ -4,6 +4,7 @@ import simConfig from '../config/sim.json';
 import { createWorld, courseBounds } from './sim/world.ts';
 import { createEnvironment } from './sim/environment.ts';
 import { createRace, resetRace, stepRace, STEP_S, type FleetEntry } from './sim/race.ts';
+import type { Boat } from './sim/boat.ts';
 import { createGameApi } from './api/game.ts';
 import { createAutopilot } from './agents/autopilot.ts';
 import { setupCanvas } from './render/canvas.ts';
@@ -43,15 +44,34 @@ function chooseMap(id: string): void {
   location.assign(url); // a fresh game on the new map
 }
 
+// --- Player ---
+// Your own boat is off by default: the race is Greg and the ghosts. The
+// toolbar's person button adds it (?player=1); like the map, changing it
+// reloads into a new game, since it changes who is on the start line.
+const PLAYER_KEY = 'sail.player';
+function playerEnabled(): boolean {
+  const fromUrl = new URLSearchParams(location.search).get('player');
+  if (fromUrl === '1' || fromUrl === '0') return fromUrl === '1';
+  try { return localStorage.getItem(PLAYER_KEY) === '1'; } catch { return false; }
+}
+const withPlayer = playerEnabled();
+function togglePlayer(): void {
+  try { localStorage.setItem(PLAYER_KEY, withPlayer ? '0' : '1'); } catch { /* fine: the address still says */ }
+  const url = new URL(location.href);
+  url.searchParams.set('player', withPlayer ? '0' : '1');
+  location.assign(url);
+}
+
 // --- Simulation ---
 const world = createWorld(mapData);
 const environment = createEnvironment(world, simConfig); // wind and current, from the seed
-const race = createRace(world, environment, simConfig.fleet as FleetEntry[]);
+const fleet = (simConfig.fleet as FleetEntry[]).filter(f => withPlayer || f.controller !== 'keyboard');
+const race = createRace(world, environment, fleet);
 const api = createGameApi(race); // the one way anything (keyboard, HUD, bots, LLMs) sails a boat
 
-// The boat on this screen: the first keyboard-controlled one.
-const playerId = api.listBoats().find(b => b.controller === 'keyboard')?.id ?? race.boats[0].id;
-const player = race.boats.find(b => b.id === playerId)!;
+// The boat on this screen: the first keyboard-controlled one (none unless the player is on).
+const playerId = api.listBoats().find(b => b.controller === 'keyboard')?.id ?? null;
+const player = race.boats.find(b => b.id === playerId) ?? null;
 
 // Computer-sailed boats.
 const autopilots = api.listBoats()
@@ -66,7 +86,7 @@ const ghosts = createGhosts(world, savedRuns.filter(r => mapIdOf(r.run) === mapI
 let last = performance.now();
 let pending = 0; // sim time owed, seconds (see the game loop)
 /** Race speeds the toolbar cycles through: sim seconds per real second. */
-const SPEEDS = [1, 1.5, 2, 3];
+const SPEEDS = [1, 1.5, 2, 3, 5, 10];
 let speed = 1;
 
 const canvas = document.getElementById('game');
@@ -85,13 +105,13 @@ window.addEventListener('resize', () => camera.clamp());
 const overlays: Overlays = { wind: false, current: false, imagery: true };
 const imagery = createImagery(mapInfo.geo); // satellite imagery on the land
 const render = createRenderer(ctx, camera);
-attachHelmInput(canvas, api.controls(playerId)); // before pan/zoom, so the HUD gets presses first
+if (playerId) attachHelmInput(canvas, api.controls(playerId)); // before pan/zoom, so the HUD gets presses first
 attachPanZoom(canvas, camera);
-const keyboard = attachKeyboard(api, playerId);
+const keyboard = playerId ? attachKeyboard(api, playerId) : null;
 // The race waits on the start line until you press play. The timer shows
 // your race time, and stops when you finish (or are wrecked).
 const raceState = () =>
-  player.finished ? 'finished' : player.wrecked ? 'wrecked'
+  player?.finished ? 'finished' : player?.wrecked ? 'wrecked'
   : race.running ? 'running' : race.time > 0 ? 'paused' : 'ready';
 const toolbar = createToolbar(camera, home, overlays, {
   reset() {
@@ -105,7 +125,9 @@ const toolbar = createToolbar(camera, home, overlays, {
     else api.start();
   },
   running: () => race.running,
-  timer: () => formatRaceTime(player.endTime ?? race.time),
+  timer: () => formatRaceTime(player?.endTime ?? race.time),
+  player: () => withPlayer,
+  togglePlayer,
   state: raceState,
   speed: () => `${speed}x`,
   cycleSpeed() { speed = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length]; },
@@ -130,7 +152,7 @@ banner.className = 'banner';
 banner.setAttribute('role', 'status');
 banner.hidden = true;
 document.body.append(banner);
-const wreckMessage = (): string => {
+const wreckMessage = (player: Boat): string => {
   if (player.wrecked === 'collision') {
     const other = race.boats.find(b => b.id === player.collidedWith);
     return `Boom! You collided with ${other?.name ?? 'another boat'}.`;
@@ -139,12 +161,12 @@ const wreckMessage = (): string => {
 };
 function updateBanner(): void {
   const state = raceState();
-  const text = player.wrecked ? `${wreckMessage()} Press reset to race again.`
+  const text = player?.wrecked ? `${wreckMessage(player)} Press reset to race again.`
     : state === 'ready' ? 'Press play to start the race.'
-    : state === 'finished' ? `Finished in ${formatRaceTime(player.endTime!)}!`
+    : player && state === 'finished' ? `Finished in ${formatRaceTime(player.endTime!)}!`
     : '';
   if (banner.textContent !== text) banner.textContent = text;
-  const tone = player.wrecked ? 'alert' : 'info';
+  const tone = player?.wrecked ? 'alert' : 'info';
   if (banner.dataset.tone !== tone) banner.dataset.tone = tone;
   banner.hidden = !text;
 }
@@ -155,7 +177,7 @@ function updateBanner(): void {
 function frame(now: number): void {
   const dt = Math.min(0.25, (now - last) / 1000); // don't try to catch up after a stall
   last = now;
-  keyboard.update(dt);
+  keyboard?.update(dt);
   // Paused or waiting: no time passes (and none is banked to replay later).
   // Faster race speeds just run more fixed steps per frame, so the race is the same.
   pending = race.running ? pending + dt * speed : 0;

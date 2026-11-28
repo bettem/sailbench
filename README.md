@@ -20,8 +20,10 @@ npm test         # sim tests (Node, no browser)
 npm run build    # production build into dist/
 ```
 
-Press **play** to start. The **1x** button next to the timer speeds the race
-up (1x → 1.5x → 2x → 3x), handy for watching ghosts replay. Use **←/→** for the rudder and **↑/↓** to trim the
+You're not in the race by default: it's Greg and the ghosts. Click the
+**person** button in the toolbar to add your own boat (it starts a new game,
+and the choice is remembered; `?player=1` also works). Press **play** to start. The **1x** button next to the timer speeds the race
+up (1x → 1.5x → 2x → 3x → 5x → 10x), handy for watching ghosts replay. Use **←/→** for the rudder and **↑/↓** to trim the
 sail. Drag to pan and scroll to zoom. The toolbar picks the map (or use
 `?map=canberra`) and toggles the wind, current and satellite overlays.
 

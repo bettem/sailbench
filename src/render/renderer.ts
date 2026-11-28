@@ -28,8 +28,8 @@ export interface GameState {
   world: World;
   environment: Environment;
   race: Race;
-  /** The boat the HUD shows: the one this screen's player sails. */
-  player: Boat;
+  /** The boat the HUD shows: the one this screen's player sails (none if the player is off). */
+  player: Boat | null;
   /** Map imagery for the land, if the map has a location. */
   imagery: Imagery | null;
   /** Saved runs sailing alongside: drawn faintly, never part of the race. */

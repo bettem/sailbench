@@ -1,0 +1,392 @@
+{
+  "format": "sail-run/1",
+  "name": "Claude Sonnet 5.5",
+  "createdAt": "2026-11-28T06:35:35.911Z",
+  "map": {
+    "id": "brisbane",
+    "name": "Brisbane River",
+    "hash": "7c06389a633f1f7a"
+  },
+  "environment": {
+    "seed": 20261128,
+    "wind": {
+      "directionVariationDeg": 15,
+      "speedVariation": 0.3,
+      "featureSizeM": 1800,
+      "changePeriodS": 120,
+      "driftFraction": 0.5
+    },
+    "current": {
+      "maxKn": 1.5,
+      "featureSizeM": 2500,
+      "shoreDampingM": 400,
+      "changePeriodS": 600
+    }
+  },
+  "fleet": [
+    {
+      "id": "player",
+      "name": "Claude Sonnet 5.5",
+      "controller": "external"
+    },
+    {
+      "id": "greg",
+      "name": "Greg",
+      "controller": "autopilot"
+    }
+  ],
+  "boatId": "player",
+  "instructions": [
+    {
+      "step": 0,
+      "t": 0,
+      "headingDeg": 44,
+      "trim": 0.05
+    },
+    {
+      "step": 600,
+      "t": 10,
+      "headingDeg": 40,
+      "trim": 0.05
+    },
+    {
+      "step": 1080,
+      "t": 18,
+      "headingDeg": 53,
+      "trim": 0.05
+    },
+    {
+      "step": 1800,
+      "t": 30,
+      "headingDeg": 44,
+      "trim": 0.05
+    },
+    {
+      "step": 2520,
+      "t": 42,
+      "headingDeg": 58,
+      "trim": 0.05
+    },
+    {
+      "step": 3000,
+      "t": 50,
+      "headingDeg": 44,
+      "trim": 0.05
+    },
+    {
+      "step": 3180,
+      "t": 53,
+      "headingDeg": 51,
+      "trim": 0.05
+    },
+    {
+      "step": 3360,
+      "t": 56,
+      "headingDeg": 47,
+      "trim": 1
+    },
+    {
+      "step": 3600,
+      "t": 60,
+      "headingDeg": 44,
+      "trim": 0.4
+    },
+    {
+      "step": 3780,
+      "t": 63,
+      "headingDeg": 42,
+      "trim": 0.08
+    },
+    {
+      "step": 4500,
+      "t": 75,
+      "headingDeg": 45,
+      "trim": 0.08
+    },
+    {
+      "step": 5700,
+      "t": 95,
+      "headingDeg": 47,
+      "trim": 0.08
+    },
+    {
+      "step": 7200,
+      "t": 120,
+      "headingDeg": 53,
+      "trim": 0.05
+    },
+    {
+      "step": 8400,
+      "t": 140,
+      "headingDeg": 36,
+      "trim": 0.1
+    },
+    {
+      "step": 8640,
+      "t": 144,
+      "headingDeg": 45,
+      "trim": 0.08
+    },
+    {
+      "step": 9120,
+      "t": 152,
+      "headingDeg": 50,
+      "trim": 0.05
+    },
+    {
+      "step": 9720,
+      "t": 162,
+      "headingDeg": 54,
+      "trim": 0.03
+    },
+    {
+      "step": 10620,
+      "t": 177,
+      "headingDeg": 58,
+      "trim": 0.03
+    },
+    {
+      "step": 11820,
+      "t": 197,
+      "headingDeg": 58,
+      "trim": 0.03
+    },
+    {
+      "step": 13320,
+      "t": 222,
+      "headingDeg": 50,
+      "trim": 0.05
+    },
+    {
+      "step": 14220,
+      "t": 237,
+      "headingDeg": 46,
+      "trim": 0.05
+    },
+    {
+      "step": 15041,
+      "t": 250.68,
+      "headingDeg": 92,
+      "trim": 0.15
+    },
+    {
+      "step": 15641,
+      "t": 260.68,
+      "headingDeg": 122,
+      "trim": 0.35
+    },
+    {
+      "step": 16541,
+      "t": 275.68,
+      "headingDeg": 138,
+      "trim": 0.42
+    },
+    {
+      "step": 17981,
+      "t": 299.68,
+      "headingDeg": 145,
+      "trim": 0.48
+    },
+    {
+      "step": 20300,
+      "t": 338.33,
+      "headingDeg": 141,
+      "trim": 0.45
+    },
+    {
+      "step": 21800,
+      "t": 363.33,
+      "headingDeg": 134,
+      "trim": 0.42
+    },
+    {
+      "step": 24454,
+      "t": 407.57,
+      "headingDeg": 72,
+      "trim": 0.1
+    },
+    {
+      "step": 25114,
+      "t": 418.57,
+      "headingDeg": 50,
+      "trim": 0.08
+    },
+    {
+      "step": 25594,
+      "t": 426.57,
+      "headingDeg": 37,
+      "trim": 0.1
+    },
+    {
+      "step": 26194,
+      "t": 436.57,
+      "headingDeg": 30,
+      "trim": 0.15
+    },
+    {
+      "step": 26914,
+      "t": 448.57,
+      "headingDeg": 12,
+      "trim": 0.25
+    },
+    {
+      "step": 27634,
+      "t": 460.57,
+      "headingDeg": 6,
+      "trim": 0.3
+    },
+    {
+      "step": 30799,
+      "t": 513.32,
+      "headingDeg": 2,
+      "trim": 0.3
+    },
+    {
+      "step": 33079,
+      "t": 551.32,
+      "headingDeg": 12,
+      "trim": 0.25
+    },
+    {
+      "step": 33559,
+      "t": 559.32,
+      "headingDeg": 28,
+      "trim": 0.15
+    },
+    {
+      "step": 33919,
+      "t": 565.32,
+      "headingDeg": 34,
+      "trim": 0.12
+    },
+    {
+      "step": 35599,
+      "t": 593.32,
+      "headingDeg": 75,
+      "trim": 0.05
+    },
+    {
+      "step": 35615,
+      "t": 593.58,
+      "headingDeg": 118,
+      "trim": 0.3
+    },
+    {
+      "step": 36095,
+      "t": 601.58,
+      "headingDeg": 130,
+      "trim": 0.35
+    },
+    {
+      "step": 36575,
+      "t": 609.58,
+      "headingDeg": 134,
+      "trim": 0.35
+    },
+    {
+      "step": 37295,
+      "t": 621.58,
+      "headingDeg": 136,
+      "trim": 0.35
+    }
+  ],
+  "result": {
+    "status": "finished",
+    "timeS": 636.6,
+    "wrecked": null,
+    "collidedWith": null,
+    "marks": [
+      {
+        "name": "Milton gate",
+        "timeS": 250.68
+      },
+      {
+        "name": "South Bank gate",
+        "timeS": 338.33
+      },
+      {
+        "name": "Cliffs gate",
+        "timeS": 407.57
+      },
+      {
+        "name": "Kangaroo Point gate",
+        "timeS": 513.32
+      },
+      {
+        "name": "Story Bridge gate",
+        "timeS": 593.58
+      },
+      {
+        "name": "Finish",
+        "timeS": 636.6
+      }
+    ],
+    "endStep": 38196,
+    "leaderboard": [
+      {
+        "position": 1,
+        "id": "greg",
+        "name": "Greg",
+        "status": "finished",
+        "marks": [
+          {
+            "name": "Milton gate",
+            "timeS": 246.92
+          },
+          {
+            "name": "South Bank gate",
+            "timeS": 329.33
+          },
+          {
+            "name": "Cliffs gate",
+            "timeS": 398.13
+          },
+          {
+            "name": "Kangaroo Point gate",
+            "timeS": 504.6
+          },
+          {
+            "name": "Story Bridge gate",
+            "timeS": 582.98
+          },
+          {
+            "name": "Finish",
+            "timeS": 622.15
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "id": "player",
+        "name": "Claude Sonnet 5.5",
+        "status": "finished",
+        "marks": [
+          {
+            "name": "Milton gate",
+            "timeS": 250.68
+          },
+          {
+            "name": "South Bank gate",
+            "timeS": 338.33
+          },
+          {
+            "name": "Cliffs gate",
+            "timeS": 407.57
+          },
+          {
+            "name": "Kangaroo Point gate",
+            "timeS": 513.32
+          },
+          {
+            "name": "Story Bridge gate",
+            "timeS": 593.58
+          },
+          {
+            "name": "Finish",
+            "timeS": 636.6
+          }
+        ]
+      }
+    ]
+  }
+}

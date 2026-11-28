@@ -1,0 +1,260 @@
+{
+  "format": "sail-run/1",
+  "name": "Claude Sonnet 5.5",
+  "createdAt": "2026-11-28T06:32:38.876Z",
+  "map": {
+    "id": "fremantle",
+    "name": "Fremantle (SailGP Perth)",
+    "hash": "2377ed1970d8300f"
+  },
+  "environment": {
+    "seed": 20261128,
+    "wind": {
+      "directionVariationDeg": 15,
+      "speedVariation": 0.3,
+      "featureSizeM": 1800,
+      "changePeriodS": 120,
+      "driftFraction": 0.5
+    },
+    "current": {
+      "maxKn": 1.5,
+      "featureSizeM": 2500,
+      "shoreDampingM": 400,
+      "changePeriodS": 600
+    }
+  },
+  "fleet": [
+    {
+      "id": "player",
+      "name": "Claude Sonnet 5.5",
+      "controller": "external"
+    },
+    {
+      "id": "greg",
+      "name": "Greg",
+      "controller": "autopilot"
+    }
+  ],
+  "boatId": "player",
+  "instructions": [
+    {
+      "step": 0,
+      "t": 0,
+      "headingDeg": 75,
+      "trim": 0.4
+    },
+    {
+      "step": 600,
+      "t": 10,
+      "headingDeg": 100,
+      "trim": 0.4
+    },
+    {
+      "step": 1320,
+      "t": 22,
+      "headingDeg": 112,
+      "trim": 0.4
+    },
+    {
+      "step": 2520,
+      "t": 42,
+      "headingDeg": 185,
+      "trim": 0.8
+    },
+    {
+      "step": 2820,
+      "t": 47,
+      "headingDeg": 120,
+      "trim": 0.5
+    },
+    {
+      "step": 2979,
+      "t": 49.65,
+      "headingDeg": 55,
+      "trim": 0.2
+    },
+    {
+      "step": 3699,
+      "t": 61.65,
+      "headingDeg": 25,
+      "trim": 0.3
+    },
+    {
+      "step": 6699,
+      "t": 111.65,
+      "headingDeg": 18,
+      "trim": 0.3
+    },
+    {
+      "step": 7996,
+      "t": 133.27,
+      "headingDeg": 265,
+      "trim": 1
+    },
+    {
+      "step": 10096,
+      "t": 168.27,
+      "headingDeg": 178,
+      "trim": 0.9
+    },
+    {
+      "step": 11596,
+      "t": 193.27,
+      "headingDeg": 262,
+      "trim": 1
+    },
+    {
+      "step": 14896,
+      "t": 248.27,
+      "headingDeg": 257,
+      "trim": 1
+    },
+    {
+      "step": 17896,
+      "t": 298.27,
+      "headingDeg": 175,
+      "trim": 0.9
+    },
+    {
+      "step": 18616,
+      "t": 310.27,
+      "headingDeg": 170,
+      "trim": 0.5
+    },
+    {
+      "step": 19096,
+      "t": 318.27,
+      "headingDeg": 160,
+      "trim": 0.7
+    },
+    {
+      "step": 19576,
+      "t": 326.27,
+      "headingDeg": 185,
+      "trim": 0.95
+    },
+    {
+      "step": 22276,
+      "t": 371.27,
+      "headingDeg": 178,
+      "trim": 0.95
+    },
+    {
+      "step": 22876,
+      "t": 381.27,
+      "headingDeg": 262,
+      "trim": 1
+    },
+    {
+      "step": 24556,
+      "t": 409.27,
+      "headingDeg": 180,
+      "trim": 0.95
+    },
+    {
+      "step": 25216,
+      "t": 420.27,
+      "headingDeg": 264,
+      "trim": 1
+    },
+    {
+      "step": 26528,
+      "t": 442.13,
+      "headingDeg": 35,
+      "trim": 0.25
+    },
+    {
+      "step": 30128,
+      "t": 502.13,
+      "headingDeg": 37,
+      "trim": 0.25
+    },
+    {
+      "step": 32828,
+      "t": 547.13,
+      "headingDeg": 36,
+      "trim": 0.25
+    },
+    {
+      "step": 34508,
+      "t": 575.13,
+      "headingDeg": 48,
+      "trim": 0.3
+    }
+  ],
+  "result": {
+    "status": "finished",
+    "timeS": 580.8,
+    "wrecked": null,
+    "collidedWith": null,
+    "marks": [
+      {
+        "name": "Mark 1",
+        "timeS": 49.65
+      },
+      {
+        "name": "Leeward gate",
+        "timeS": 133.27
+      },
+      {
+        "name": "Windward gate",
+        "timeS": 442.13
+      },
+      {
+        "name": "Finish",
+        "timeS": 580.8
+      }
+    ],
+    "endStep": 34848,
+    "leaderboard": [
+      {
+        "position": 1,
+        "id": "greg",
+        "name": "Greg",
+        "status": "finished",
+        "marks": [
+          {
+            "name": "Mark 1",
+            "timeS": 40.3
+          },
+          {
+            "name": "Leeward gate",
+            "timeS": 105.88
+          },
+          {
+            "name": "Windward gate",
+            "timeS": 315.57
+          },
+          {
+            "name": "Finish",
+            "timeS": 419.82
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "id": "player",
+        "name": "Claude Sonnet 5.5",
+        "status": "finished",
+        "marks": [
+          {
+            "name": "Mark 1",
+            "timeS": 49.65
+          },
+          {
+            "name": "Leeward gate",
+            "timeS": 133.27
+          },
+          {
+            "name": "Windward gate",
+            "timeS": 442.13
+          },
+          {
+            "name": "Finish",
+            "timeS": 580.8
+          }
+        ]
+      }
+    ]
+  }
+}

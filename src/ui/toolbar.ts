@@ -62,6 +62,9 @@ export interface ToolbarGame {
   timer(): string;
   /** 'ready' | 'running' | 'paused' | 'finished' | 'wrecked', for styling the timer. */
   state(): string;
+  /** Whether your own boat is in the race, and a switch for it (starts a new game). */
+  player(): boolean;
+  togglePlayer(): void;
   /** How fast the race runs, e.g. "1.5x"; cycleSpeed() steps to the next speed. */
   speed(): string;
   cycleSpeed(): void;
@@ -97,6 +100,7 @@ export function createToolbar(
         { kind: 'readout', label: 'Race time', text: game.timer, state: game.state },
         { label: () => `Race speed ${game.speed()} (click to change)`, text: game.speed, onClick: () => game.cycleSpeed() },
         { label: 'Reset game', icon: 'fa-rotate-left', onClick: () => game.reset() },
+        { label: 'Sail your own boat (starts a new game)', icon: 'fa-person', onClick: () => game.togglePlayer(), pressed: game.player },
       ],
     },
     {

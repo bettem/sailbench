@@ -87,6 +87,7 @@ const SEG_GAP_DEG = 1.6;  // gap between segments
 const SEG_W = 9;          // segment thickness, px
 
 export const drawHelm: HudLayer = (ctx, { environment, race, player }, screen) => {
+  if (!player) return;
   const wind = environment.windAt(player.x, player.y, race.time); // wind where the boat is, now
   const c = helmCentre(screen);
 

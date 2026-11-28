@@ -14,7 +14,7 @@ import { formatRaceTime } from './format.ts';
 /** Column headings: the feature name without "gate", e.g. "Leeward gate" → "Leeward". */
 const shortName = (name: string) => name.replace(/\s*gate$/i, '') || name;
 
-export function createLeaderboard(race: Race, playerId: string, ghosts: Boat[] = []): { update(): void } {
+export function createLeaderboard(race: Race, playerId: string | null, ghosts: Boat[] = []): { update(): void } {
   const everyone = () => [...race.boats, ...ghosts];
   const first = race.world.course.findIndex(f => f.kind === 'start') + 1;
   const marks = race.world.course.slice(first).map((f, k) => ({ index: first + k, name: shortName(f.name) }));

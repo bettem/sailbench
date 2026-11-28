@@ -1,0 +1,236 @@
+{
+  "format": "sail-run/1",
+  "name": "Claude Sonnet 5.5",
+  "createdAt": "2026-11-28T06:30:51.348Z",
+  "map": {
+    "id": "canberra",
+    "name": "Lake Burley Griffin (Canberra)",
+    "hash": "12c39180e05a2153"
+  },
+  "environment": {
+    "seed": 20261128,
+    "wind": {
+      "directionVariationDeg": 15,
+      "speedVariation": 0.3,
+      "featureSizeM": 1800,
+      "changePeriodS": 120,
+      "driftFraction": 0.5
+    },
+    "current": {
+      "maxKn": 1.5,
+      "featureSizeM": 2500,
+      "shoreDampingM": 400,
+      "changePeriodS": 600
+    }
+  },
+  "fleet": [
+    {
+      "id": "player",
+      "name": "Claude Sonnet 5.5",
+      "controller": "external"
+    },
+    {
+      "id": "greg",
+      "name": "Greg",
+      "controller": "autopilot"
+    }
+  ],
+  "boatId": "player",
+  "instructions": [
+    {
+      "step": 0,
+      "t": 0,
+      "headingDeg": 342,
+      "trim": 0.95
+    },
+    {
+      "step": 1500,
+      "t": 25,
+      "headingDeg": 256,
+      "trim": 1
+    },
+    {
+      "step": 4080,
+      "t": 68,
+      "headingDeg": 343,
+      "trim": 1
+    },
+    {
+      "step": 4680,
+      "t": 78,
+      "headingDeg": 255,
+      "trim": 1
+    },
+    {
+      "step": 6180,
+      "t": 103,
+      "headingDeg": 343,
+      "trim": 1
+    },
+    {
+      "step": 10260,
+      "t": 171,
+      "headingDeg": 257,
+      "trim": 1
+    },
+    {
+      "step": 11700,
+      "t": 195,
+      "headingDeg": 250,
+      "trim": 1
+    },
+    {
+      "step": 12000,
+      "t": 200,
+      "headingDeg": 215,
+      "trim": 0.9
+    },
+    {
+      "step": 12244,
+      "t": 204.07,
+      "headingDeg": 135,
+      "trim": 0.15
+    },
+    {
+      "step": 17318,
+      "t": 288.63,
+      "headingDeg": 348,
+      "trim": 1
+    },
+    {
+      "step": 18518,
+      "t": 308.63,
+      "headingDeg": 263,
+      "trim": 1
+    },
+    {
+      "step": 21638,
+      "t": 360.63,
+      "headingDeg": 343,
+      "trim": 1
+    },
+    {
+      "step": 24458,
+      "t": 407.63,
+      "headingDeg": 262,
+      "trim": 1
+    },
+    {
+      "step": 26258,
+      "t": 437.63,
+      "headingDeg": 343,
+      "trim": 1
+    },
+    {
+      "step": 26558,
+      "t": 442.63,
+      "headingDeg": 10,
+      "trim": 0.7
+    },
+    {
+      "step": 27038,
+      "t": 450.63,
+      "headingDeg": 343,
+      "trim": 1
+    },
+    {
+      "step": 27458,
+      "t": 457.63,
+      "headingDeg": 258,
+      "trim": 1
+    },
+    {
+      "step": 29777,
+      "t": 496.28,
+      "headingDeg": 106,
+      "trim": 0.1
+    },
+    {
+      "step": 35477,
+      "t": 591.28,
+      "headingDeg": 113,
+      "trim": 0.15
+    },
+    {
+      "step": 36677,
+      "t": 611.28,
+      "headingDeg": 100,
+      "trim": 0.15
+    }
+  ],
+  "result": {
+    "status": "finished",
+    "timeS": 634.083,
+    "wrecked": null,
+    "collidedWith": null,
+    "marks": [
+      {
+        "name": "Mark 1",
+        "timeS": 204.07
+      },
+      {
+        "name": "Leeward gate",
+        "timeS": 288.63
+      },
+      {
+        "name": "Windward gate",
+        "timeS": 496.28
+      },
+      {
+        "name": "Finish",
+        "timeS": 634.08
+      }
+    ],
+    "endStep": 38045,
+    "leaderboard": [
+      {
+        "position": 1,
+        "id": "greg",
+        "name": "Greg",
+        "status": "finished",
+        "marks": [
+          {
+            "name": "Mark 1",
+            "timeS": 175.37
+          },
+          {
+            "name": "Leeward gate",
+            "timeS": 254.63
+          },
+          {
+            "name": "Windward gate",
+            "timeS": 427.35
+          },
+          {
+            "name": "Finish",
+            "timeS": 558.2
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "id": "player",
+        "name": "Claude Sonnet 5.5",
+        "status": "finished",
+        "marks": [
+          {
+            "name": "Mark 1",
+            "timeS": 204.07
+          },
+          {
+            "name": "Leeward gate",
+            "timeS": 288.63
+          },
+          {
+            "name": "Windward gate",
+            "timeS": 496.28
+          },
+          {
+            "name": "Finish",
+            "timeS": 634.08
+          }
+        ]
+      }
+    ]
+  }
+}
