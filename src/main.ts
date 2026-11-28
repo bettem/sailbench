@@ -65,6 +65,9 @@ const ghosts = createGhosts(world, savedRuns.filter(r => mapIdOf(r.run) === mapI
 // --- Screen ---
 let last = performance.now();
 let pending = 0; // sim time owed, seconds (see the game loop)
+/** Race speeds the toolbar cycles through: sim seconds per real second. */
+const SPEEDS = [1, 1.5, 2, 3];
+let speed = 1;
 
 const canvas = document.getElementById('game');
 if (!(canvas instanceof HTMLCanvasElement)) {
@@ -104,6 +107,8 @@ const toolbar = createToolbar(camera, home, overlays, {
   running: () => race.running,
   timer: () => formatRaceTime(player.endTime ?? race.time),
   state: raceState,
+  speed: () => `${speed}x`,
+  cycleSpeed() { speed = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length]; },
   maps: MAPS.map(m => ({ id: m.id, name: m.data.name ?? m.id })),
   mapId,
   chooseMap,
@@ -152,7 +157,8 @@ function frame(now: number): void {
   last = now;
   keyboard.update(dt);
   // Paused or waiting: no time passes (and none is banked to replay later).
-  pending = race.running ? pending + dt : 0;
+  // Faster race speeds just run more fixed steps per frame, so the race is the same.
+  pending = race.running ? pending + dt * speed : 0;
   for (; pending >= STEP_S; pending -= STEP_S) {
     for (const update of autopilots) update();
     stepRace(race);

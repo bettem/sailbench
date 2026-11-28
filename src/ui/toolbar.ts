@@ -17,7 +17,9 @@ interface ToolbarButton {
   /** Read aloud by screen readers and shown as the hover tooltip. */
   label: Live<string>;
   /** Font Awesome icon class, e.g. 'fa-plus'. */
-  icon: Live<string>;
+  icon?: Live<string>;
+  /** Short text shown instead of an icon, e.g. "2x". */
+  text?: Live<string>;
   onClick: () => void;
   /** Return false to grey the button out. Checked every frame. */
   enabled?: () => boolean;
@@ -60,6 +62,9 @@ export interface ToolbarGame {
   timer(): string;
   /** 'ready' | 'running' | 'paused' | 'finished' | 'wrecked', for styling the timer. */
   state(): string;
+  /** How fast the race runs, e.g. "1.5x"; cycleSpeed() steps to the next speed. */
+  speed(): string;
+  cycleSpeed(): void;
   /** The maps to choose from, and the one in use. Choosing another starts a new game there. */
   maps: { id: string; name: string }[];
   mapId: string;
@@ -90,6 +95,7 @@ export function createToolbar(
           onClick: () => game.playPause(),
         },
         { kind: 'readout', label: 'Race time', text: game.timer, state: game.state },
+        { label: () => `Race speed ${game.speed()} (click to change)`, text: game.speed, onClick: () => game.cycleSpeed() },
         { label: 'Reset game', icon: 'fa-rotate-left', onClick: () => game.reset() },
       ],
     },
@@ -156,19 +162,26 @@ export function createToolbar(
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'toolbar-button';
-      const icon = document.createElement('i');
+      const icon = document.createElement(b.text ? 'span' : 'i');
       icon.setAttribute('aria-hidden', 'true');
+      if (b.text) button.classList.add('is-text');
       button.append(icon);
       button.addEventListener('click', b.onClick);
       group.append(button);
       // Label and icon can change (e.g. play ↔ pause), so keep them in sync.
       const sync = () => {
-        const label = read(b.label), cls = `fa-solid ${read(b.icon)}`;
+        const label = read(b.label);
         if (button.getAttribute('aria-label') !== label) button.setAttribute('aria-label', label);
-        if (icon.className !== cls) icon.className = cls;
+        if (b.text !== undefined) {
+          const text = read(b.text);
+          if (icon.textContent !== text) icon.textContent = text;
+        } else {
+          const cls = `fa-solid ${read(b.icon ?? '')}`;
+          if (icon.className !== cls) icon.className = cls;
+        }
       };
       sync();
-      if (typeof b.label === 'function' || typeof b.icon === 'function') updaters.push(sync);
+      if ([b.label, b.icon, b.text].some(v => typeof v === 'function')) updaters.push(sync);
 
       if (b.enabled) {
         const enabled = b.enabled;

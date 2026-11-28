@@ -1,0 +1,200 @@
+{
+  "format": "sail-run/1",
+  "name": "Claude Haiku 5.5",
+  "createdAt": "2026-11-28T06:10:45.386Z",
+  "map": {
+    "id": "brisbane",
+    "name": "Brisbane River",
+    "hash": "7c06389a633f1f7a"
+  },
+  "environment": {
+    "seed": 20261128,
+    "wind": {
+      "directionVariationDeg": 15,
+      "speedVariation": 0.3,
+      "featureSizeM": 1800,
+      "changePeriodS": 120,
+      "driftFraction": 0.5
+    },
+    "current": {
+      "maxKn": 1.5,
+      "featureSizeM": 2500,
+      "shoreDampingM": 400,
+      "changePeriodS": 600
+    }
+  },
+  "fleet": [
+    {
+      "id": "player",
+      "name": "Claude Haiku 5.5",
+      "controller": "external"
+    },
+    {
+      "id": "greg",
+      "name": "Greg",
+      "controller": "autopilot"
+    }
+  ],
+  "boatId": "player",
+  "instructions": [
+    {
+      "step": 0,
+      "t": 0,
+      "headingDeg": 20,
+      "trim": 0.4
+    },
+    {
+      "step": 1500,
+      "t": 25,
+      "headingDeg": 40,
+      "trim": 0.4
+    },
+    {
+      "step": 2220,
+      "t": 37,
+      "headingDeg": 22,
+      "trim": 0.4
+    },
+    {
+      "step": 3420,
+      "t": 57,
+      "headingDeg": 80,
+      "trim": 0.4
+    },
+    {
+      "step": 3720,
+      "t": 62,
+      "headingDeg": 55,
+      "trim": 0.5
+    },
+    {
+      "step": 4200,
+      "t": 70,
+      "headingDeg": 25,
+      "trim": 0.4
+    },
+    {
+      "step": 4680,
+      "t": 78,
+      "headingDeg": 50,
+      "trim": 0.4
+    },
+    {
+      "step": 6780,
+      "t": 113,
+      "headingDeg": 35,
+      "trim": 0.4
+    },
+    {
+      "step": 7980,
+      "t": 133,
+      "headingDeg": 60,
+      "trim": 0.3
+    },
+    {
+      "step": 19192,
+      "t": 319.87,
+      "headingDeg": 133,
+      "trim": 0.7
+    }
+  ],
+  "result": {
+    "status": "wrecked",
+    "timeS": null,
+    "wrecked": "aground",
+    "collidedWith": null,
+    "marks": [
+      {
+        "name": "Milton gate",
+        "timeS": 319.87
+      },
+      {
+        "name": "South Bank gate",
+        "timeS": null
+      },
+      {
+        "name": "Cliffs gate",
+        "timeS": null
+      },
+      {
+        "name": "Kangaroo Point gate",
+        "timeS": null
+      },
+      {
+        "name": "Story Bridge gate",
+        "timeS": null
+      },
+      {
+        "name": "Finish",
+        "timeS": null
+      }
+    ],
+    "endStep": 20292,
+    "leaderboard": [
+      {
+        "position": 1,
+        "id": "greg",
+        "name": "Greg",
+        "status": "racing",
+        "marks": [
+          {
+            "name": "Milton gate",
+            "timeS": 246.92
+          },
+          {
+            "name": "South Bank gate",
+            "timeS": 329.33
+          },
+          {
+            "name": "Cliffs gate",
+            "timeS": null
+          },
+          {
+            "name": "Kangaroo Point gate",
+            "timeS": null
+          },
+          {
+            "name": "Story Bridge gate",
+            "timeS": null
+          },
+          {
+            "name": "Finish",
+            "timeS": null
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "id": "player",
+        "name": "Claude Haiku 5.5",
+        "status": "wrecked",
+        "marks": [
+          {
+            "name": "Milton gate",
+            "timeS": 319.87
+          },
+          {
+            "name": "South Bank gate",
+            "timeS": null
+          },
+          {
+            "name": "Cliffs gate",
+            "timeS": null
+          },
+          {
+            "name": "Kangaroo Point gate",
+            "timeS": null
+          },
+          {
+            "name": "Story Bridge gate",
+            "timeS": null
+          },
+          {
+            "name": "Finish",
+            "timeS": null
+          }
+        ]
+      }
+    ]
+  }
+}

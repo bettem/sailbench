@@ -14,7 +14,7 @@ export interface MapInfo {
   data: MapData;
   /** A line or two about the venue and its course, for players (and LLMs). */
   description: string;
-  /** Where the map is (its x/y origin is the north-west corner), for map imagery and the map builders. */
+  /** Where the map is (its x/y origin is the north-west corner), for the satellite imagery. */
   geo: GeoBox;
 }
 

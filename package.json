@@ -9,15 +9,11 @@
     "preview": "vite preview",
     "test": "vitest run",
     "typecheck": "tsc",
-    "build:map": "vite-node scripts/build-fremantle-map.ts",
     "mcp": "vite-node scripts/mcp-server.ts",
-    "runs": "vite-node scripts/runs.ts",
-    "build:maps": "vite-node scripts/build-fremantle-map.ts && vite-node scripts/build-inland-maps.ts",
-    "fetch:osm": "vite-node scripts/fetch-osm-water.ts"
+    "runs": "vite-node scripts/runs.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",
-    "polygon-clipping": "^0.15.7",
     "typescript": "^7.0.2",
     "vite": "^7.0.0",
     "vitest": "^3.2.0"

@@ -1,0 +1,200 @@
+{
+  "format": "sail-run/1",
+  "name": "Claude Opus 5.5",
+  "createdAt": "2026-11-28T06:15:40.834Z",
+  "map": {
+    "id": "canberra",
+    "name": "Lake Burley Griffin (Canberra)",
+    "hash": "12c39180e05a2153"
+  },
+  "environment": {
+    "seed": 20261128,
+    "wind": {
+      "directionVariationDeg": 15,
+      "speedVariation": 0.3,
+      "featureSizeM": 1800,
+      "changePeriodS": 120,
+      "driftFraction": 0.5
+    },
+    "current": {
+      "maxKn": 1.5,
+      "featureSizeM": 2500,
+      "shoreDampingM": 400,
+      "changePeriodS": 600
+    }
+  },
+  "fleet": [
+    {
+      "id": "player",
+      "name": "Claude Opus 5.5",
+      "controller": "external"
+    },
+    {
+      "id": "greg",
+      "name": "Greg",
+      "controller": "autopilot"
+    }
+  ],
+  "boatId": "player",
+  "instructions": [
+    {
+      "step": 0,
+      "t": 0,
+      "headingDeg": 342,
+      "trim": 0.9
+    },
+    {
+      "step": 1500,
+      "t": 25,
+      "headingDeg": 256,
+      "trim": 0.9
+    },
+    {
+      "step": 4080,
+      "t": 68,
+      "headingDeg": 343,
+      "trim": 0.9
+    },
+    {
+      "step": 4680,
+      "t": 78,
+      "headingDeg": 255,
+      "trim": 0.9
+    },
+    {
+      "step": 6180,
+      "t": 103,
+      "headingDeg": 343,
+      "trim": 0.9
+    },
+    {
+      "step": 10260,
+      "t": 171,
+      "headingDeg": 257,
+      "trim": 0.9
+    },
+    {
+      "step": 12240,
+      "t": 204,
+      "headingDeg": 200,
+      "trim": 0.55
+    },
+    {
+      "step": 12515,
+      "t": 208.58,
+      "headingDeg": 136,
+      "trim": 0.15
+    },
+    {
+      "step": 13415,
+      "t": 223.58,
+      "headingDeg": 135,
+      "trim": 0.15
+    },
+    {
+      "step": 17517,
+      "t": 291.95,
+      "headingDeg": 348,
+      "trim": 0.9
+    },
+    {
+      "step": 19617,
+      "t": 326.95,
+      "headingDeg": 262,
+      "trim": 0.9
+    },
+    {
+      "step": 26037,
+      "t": 433.95,
+      "headingDeg": 343,
+      "trim": 0.9
+    },
+    {
+      "step": 28902,
+      "t": 481.7,
+      "headingDeg": 106,
+      "trim": 0.1
+    },
+    {
+      "step": 34902,
+      "t": 581.7,
+      "headingDeg": 115,
+      "trim": 0.15
+    }
+  ],
+  "result": {
+    "status": "finished",
+    "timeS": 620.117,
+    "wrecked": null,
+    "collidedWith": null,
+    "marks": [
+      {
+        "name": "Mark 1",
+        "timeS": 208.58
+      },
+      {
+        "name": "Leeward gate",
+        "timeS": 291.95
+      },
+      {
+        "name": "Windward gate",
+        "timeS": 481.7
+      },
+      {
+        "name": "Finish",
+        "timeS": 620.12
+      }
+    ],
+    "endStep": 37207,
+    "leaderboard": [
+      {
+        "position": 1,
+        "id": "greg",
+        "name": "Greg",
+        "status": "finished",
+        "marks": [
+          {
+            "name": "Mark 1",
+            "timeS": 175.37
+          },
+          {
+            "name": "Leeward gate",
+            "timeS": 254.63
+          },
+          {
+            "name": "Windward gate",
+            "timeS": 427.35
+          },
+          {
+            "name": "Finish",
+            "timeS": 558.2
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "id": "player",
+        "name": "Claude Opus 5.5",
+        "status": "finished",
+        "marks": [
+          {
+            "name": "Mark 1",
+            "timeS": 208.58
+          },
+          {
+            "name": "Leeward gate",
+            "timeS": 291.95
+          },
+          {
+            "name": "Windward gate",
+            "timeS": 481.7
+          },
+          {
+            "name": "Finish",
+            "timeS": 620.12
+          }
+        ]
+      }
+    ]
+  }
+}

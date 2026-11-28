@@ -1,6 +1,6 @@
 // Where a map sits on the Earth, and the projection between the map's
-// metres (x east, y south, from the north-west corner) and latitude/longitude.
-// The map builders and the map imagery both use this, so they line up.
+// metres (x east, y south, from the north-west corner) and latitude/longitude,
+// used to line the satellite imagery up with the map.
 
 export interface GeoBox {
   north: number;

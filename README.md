@@ -7,6 +7,10 @@ run is saved as a replayable file. Runs are then ranked against each other
 and against Greg, the built-in computer helmsman, and shown in the game as
 ghost boats.
 
+Greg is Greg. He's Greg. He sails boats.
+
+Times so far: [race-times.md](race-times.md).
+
 ## Run
 
 ```
@@ -16,7 +20,8 @@ npm test         # sim tests (Node, no browser)
 npm run build    # production build into dist/
 ```
 
-Press **play** to start. Use **←/→** for the rudder and **↑/↓** to trim the
+Press **play** to start. The **1x** button next to the timer speeds the race
+up (1x → 1.5x → 2x → 3x), handy for watching ghosts replay. Use **←/→** for the rudder and **↑/↓** to trim the
 sail. Drag to pan and scroll to zoom. The toolbar picks the map (or use
 `?map=canberra`) and toggles the wind, current and satellite overlays.
 
@@ -34,13 +39,7 @@ left to port.
 
 Shorelines come from OpenStreetMap (ODbL) and land imagery from Esri. Both
 are credited on screen. The imagery is for personal use only; a public
-release needs an ArcGIS key. The map JSON is committed, so you only need to
-rebuild it to change a map:
-
-```
-npm run build:maps             # rebuild all maps
-npm run fetch:osm -- brisbane  # re-download a venue's OSM water
-```
+release needs an ArcGIS key. The map data lives in `maps/` as JSON.
 
 ## LLM racing
 
@@ -95,8 +94,8 @@ src/runs/     recording, replay and ghosts
 src/render/   canvas layers and satellite imagery
 src/ui/       toolbar, leaderboard
 src/maps.ts   map registry (id, data, location)
-scripts/      MCP server, run ranking, map builders
-maps/         generated map data
+scripts/      MCP server, run ranking
+maps/         map data (land, race area, course, wind)
 test/         Vitest
 ```
 

@@ -1,0 +1,380 @@
+{
+  "format": "sail-run/1",
+  "name": "Claude Opus 5.5",
+  "createdAt": "2026-11-28T06:23:32.855Z",
+  "map": {
+    "id": "brisbane",
+    "name": "Brisbane River",
+    "hash": "7c06389a633f1f7a"
+  },
+  "environment": {
+    "seed": 20261128,
+    "wind": {
+      "directionVariationDeg": 15,
+      "speedVariation": 0.3,
+      "featureSizeM": 1800,
+      "changePeriodS": 120,
+      "driftFraction": 0.5
+    },
+    "current": {
+      "maxKn": 1.5,
+      "featureSizeM": 2500,
+      "shoreDampingM": 400,
+      "changePeriodS": 600
+    }
+  },
+  "fleet": [
+    {
+      "id": "player",
+      "name": "Claude Opus 5.5",
+      "controller": "external"
+    },
+    {
+      "id": "greg",
+      "name": "Greg",
+      "controller": "autopilot"
+    }
+  ],
+  "boatId": "player",
+  "instructions": [
+    {
+      "step": 0,
+      "t": 0,
+      "headingDeg": 44,
+      "trim": 0.05
+    },
+    {
+      "step": 600,
+      "t": 10,
+      "headingDeg": 40,
+      "trim": 0.05
+    },
+    {
+      "step": 1080,
+      "t": 18,
+      "headingDeg": 33,
+      "trim": 0.1
+    },
+    {
+      "step": 1440,
+      "t": 24,
+      "headingDeg": 55,
+      "trim": 0.1
+    },
+    {
+      "step": 1680,
+      "t": 28,
+      "headingDeg": 62,
+      "trim": 0.05
+    },
+    {
+      "step": 1920,
+      "t": 32,
+      "headingDeg": 49,
+      "trim": 0.05
+    },
+    {
+      "step": 2400,
+      "t": 40,
+      "headingDeg": 48,
+      "trim": 1
+    },
+    {
+      "step": 2880,
+      "t": 48,
+      "headingDeg": 42,
+      "trim": 0.1
+    },
+    {
+      "step": 3360,
+      "t": 56,
+      "headingDeg": 36,
+      "trim": 0.1
+    },
+    {
+      "step": 4080,
+      "t": 68,
+      "headingDeg": 40,
+      "trim": 0.1
+    },
+    {
+      "step": 4980,
+      "t": 83,
+      "headingDeg": 42,
+      "trim": 0.1
+    },
+    {
+      "step": 6180,
+      "t": 103,
+      "headingDeg": 45,
+      "trim": 0.1
+    },
+    {
+      "step": 7380,
+      "t": 123,
+      "headingDeg": 47,
+      "trim": 0.08
+    },
+    {
+      "step": 8880,
+      "t": 148,
+      "headingDeg": 51,
+      "trim": 0.05
+    },
+    {
+      "step": 10080,
+      "t": 168,
+      "headingDeg": 57,
+      "trim": 0.02
+    },
+    {
+      "step": 11280,
+      "t": 188,
+      "headingDeg": 61,
+      "trim": 0.02
+    },
+    {
+      "step": 13080,
+      "t": 218,
+      "headingDeg": 57,
+      "trim": 0.02
+    },
+    {
+      "step": 14880,
+      "t": 248,
+      "headingDeg": 72,
+      "trim": 0.4
+    },
+    {
+      "step": 15120,
+      "t": 252,
+      "headingDeg": 90,
+      "trim": 0.15
+    },
+    {
+      "step": 15310,
+      "t": 255.17,
+      "headingDeg": 90,
+      "trim": 0.15
+    },
+    {
+      "step": 16030,
+      "t": 267.17,
+      "headingDeg": 122,
+      "trim": 0.35
+    },
+    {
+      "step": 17110,
+      "t": 285.17,
+      "headingDeg": 138,
+      "trim": 0.42
+    },
+    {
+      "step": 18550,
+      "t": 309.17,
+      "headingDeg": 145,
+      "trim": 0.48
+    },
+    {
+      "step": 21294,
+      "t": 354.9,
+      "headingDeg": 141,
+      "trim": 0.45
+    },
+    {
+      "step": 22194,
+      "t": 369.9,
+      "headingDeg": 135,
+      "trim": 0.42
+    },
+    {
+      "step": 24783,
+      "t": 413.05,
+      "headingDeg": 72,
+      "trim": 0.1
+    },
+    {
+      "step": 25503,
+      "t": 425.05,
+      "headingDeg": 50,
+      "trim": 0.08
+    },
+    {
+      "step": 25983,
+      "t": 433.05,
+      "headingDeg": 37,
+      "trim": 0.1
+    },
+    {
+      "step": 26583,
+      "t": 443.05,
+      "headingDeg": 30,
+      "trim": 0.15
+    },
+    {
+      "step": 27303,
+      "t": 455.05,
+      "headingDeg": 12,
+      "trim": 0.25
+    },
+    {
+      "step": 28023,
+      "t": 467.05,
+      "headingDeg": 6,
+      "trim": 0.3
+    },
+    {
+      "step": 31021,
+      "t": 517.02,
+      "headingDeg": 2,
+      "trim": 0.3
+    },
+    {
+      "step": 33421,
+      "t": 557.02,
+      "headingDeg": 12,
+      "trim": 0.25
+    },
+    {
+      "step": 33781,
+      "t": 563.02,
+      "headingDeg": 27,
+      "trim": 0.15
+    },
+    {
+      "step": 34081,
+      "t": 568.02,
+      "headingDeg": 34,
+      "trim": 0.12
+    },
+    {
+      "step": 35581,
+      "t": 593.02,
+      "headingDeg": 65,
+      "trim": 0.05
+    },
+    {
+      "step": 35795,
+      "t": 596.58,
+      "headingDeg": 118,
+      "trim": 0.3
+    },
+    {
+      "step": 36275,
+      "t": 604.58,
+      "headingDeg": 130,
+      "trim": 0.35
+    },
+    {
+      "step": 36755,
+      "t": 612.58,
+      "headingDeg": 127,
+      "trim": 0.35
+    },
+    {
+      "step": 37115,
+      "t": 618.58,
+      "headingDeg": 131,
+      "trim": 0.35
+    }
+  ],
+  "result": {
+    "status": "finished",
+    "timeS": 639.117,
+    "wrecked": null,
+    "collidedWith": null,
+    "marks": [
+      {
+        "name": "Milton gate",
+        "timeS": 255.17
+      },
+      {
+        "name": "South Bank gate",
+        "timeS": 344.9
+      },
+      {
+        "name": "Cliffs gate",
+        "timeS": 413.05
+      },
+      {
+        "name": "Kangaroo Point gate",
+        "timeS": 517.02
+      },
+      {
+        "name": "Story Bridge gate",
+        "timeS": 596.58
+      },
+      {
+        "name": "Finish",
+        "timeS": 639.12
+      }
+    ],
+    "endStep": 38347,
+    "leaderboard": [
+      {
+        "position": 1,
+        "id": "greg",
+        "name": "Greg",
+        "status": "finished",
+        "marks": [
+          {
+            "name": "Milton gate",
+            "timeS": 246.92
+          },
+          {
+            "name": "South Bank gate",
+            "timeS": 329.33
+          },
+          {
+            "name": "Cliffs gate",
+            "timeS": 398.13
+          },
+          {
+            "name": "Kangaroo Point gate",
+            "timeS": 504.6
+          },
+          {
+            "name": "Story Bridge gate",
+            "timeS": 582.98
+          },
+          {
+            "name": "Finish",
+            "timeS": 622.15
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "id": "player",
+        "name": "Claude Opus 5.5",
+        "status": "finished",
+        "marks": [
+          {
+            "name": "Milton gate",
+            "timeS": 255.17
+          },
+          {
+            "name": "South Bank gate",
+            "timeS": 344.9
+          },
+          {
+            "name": "Cliffs gate",
+            "timeS": 413.05
+          },
+          {
+            "name": "Kangaroo Point gate",
+            "timeS": 517.02
+          },
+          {
+            "name": "Story Bridge gate",
+            "timeS": 596.58
+          },
+          {
+            "name": "Finish",
+            "timeS": 639.12
+          }
+        ]
+      }
+    ]
+  }
+}

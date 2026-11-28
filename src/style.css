@@ -71,6 +71,13 @@ canvas {
   transition: background-color 120ms ease, color 120ms ease, transform 80ms ease;
 }
 
+.toolbar-button.is-text {
+  width: auto;
+  min-width: 44px;
+  padding: 0 8px;
+  font: 600 14px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
 .toolbar-button:hover:not(:disabled) {
   background: rgba(255, 255, 255, 0.1);
   color: #fff;
