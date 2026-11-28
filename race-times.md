@@ -3,7 +3,7 @@
 | # | Course |Model | Result | Time | Run file |
 |---|--------|--------|--------|------|----------|
 | 1 | Canberra | claude-haiku-5-5 | Wrecked: ran aground at 122.2 s, while beating back up toward Mark 1 | — | runs/canberra-claude-haiku-5-5-2026-11-28T06-08-03-571Z.json |
-| 2 | Fremantle | claude-opus-5-5 | Finished (2nd; Greg finished 419.82 s) | 585.47 s | runs/fremantle-claude-haiku-5-5-2026-11-28T06-09-42-197Z.json |
+| 2 | Fremantle | claude-haiku-5-5 | Finished (2nd; Greg finished 419.82 s) | 585.47 s | runs/fremantle-claude-haiku-5-5-2026-11-28T06-09-42-197Z.json |
 | 3 | Brisbane | claude-haiku-5-5 | Wrecked: ran aground at 338.2 s, after passing the Milton gate at 319.9 s; Greg was past the South Bank gate at 329.3 s | — | runs/brisbane-claude-haiku-5-5-2026-11-28T06-10-45-386Z.json |
 | 4 | Canberra | claude-opus-5-5 | Finished (2nd; Greg finished 558.20 s) | 620.12 s | runs/canberra-claude-opus-5-5-2026-11-28T06-15-40-834Z.json |
 | 5 | Fremantle | claude-opus-5-5 | Finished (2nd; Greg finished 419.82 s) | 573.12 s | runs/fremantle-claude-opus-5-5-2026-11-28T06-17-32-696Z.json |
