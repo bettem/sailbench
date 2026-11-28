@@ -1,0 +1,170 @@
+{
+  "format": "sail-run/1",
+  "name": "Claude Haiku 5.5",
+  "createdAt": "2026-11-28T06:08:03.571Z",
+  "map": {
+    "id": "canberra",
+    "name": "Lake Burley Griffin (Canberra)",
+    "hash": "12c39180e05a2153"
+  },
+  "environment": {
+    "seed": 20261128,
+    "wind": {
+      "directionVariationDeg": 15,
+      "speedVariation": 0.3,
+      "featureSizeM": 1800,
+      "changePeriodS": 120,
+      "driftFraction": 0.5
+    },
+    "current": {
+      "maxKn": 1.5,
+      "featureSizeM": 2500,
+      "shoreDampingM": 400,
+      "changePeriodS": 600
+    }
+  },
+  "fleet": [
+    {
+      "id": "player",
+      "name": "Claude Haiku 5.5",
+      "controller": "external"
+    },
+    {
+      "id": "greg",
+      "name": "Greg",
+      "controller": "autopilot"
+    }
+  ],
+  "boatId": "player",
+  "instructions": [
+    {
+      "step": 0,
+      "t": 0,
+      "headingDeg": 350,
+      "trim": 0.8
+    },
+    {
+      "step": 900,
+      "t": 15,
+      "headingDeg": 15,
+      "trim": 0.6
+    },
+    {
+      "step": 1260,
+      "t": 21,
+      "headingDeg": 85,
+      "trim": 0.2
+    },
+    {
+      "step": 1500,
+      "t": 25,
+      "headingDeg": 262,
+      "trim": 1
+    },
+    {
+      "step": 3120,
+      "t": 52,
+      "headingDeg": 340,
+      "trim": 0.8
+    },
+    {
+      "step": 4020,
+      "t": 67,
+      "headingDeg": 325,
+      "trim": 1
+    },
+    {
+      "step": 4740,
+      "t": 79,
+      "headingDeg": 348,
+      "trim": 0.9
+    },
+    {
+      "step": 6360,
+      "t": 106,
+      "headingDeg": 262,
+      "trim": 1
+    },
+    {
+      "step": 7260,
+      "t": 121,
+      "headingDeg": 345,
+      "trim": 0.9
+    }
+  ],
+  "result": {
+    "status": "wrecked",
+    "timeS": null,
+    "wrecked": "aground",
+    "collidedWith": null,
+    "marks": [
+      {
+        "name": "Mark 1",
+        "timeS": null
+      },
+      {
+        "name": "Leeward gate",
+        "timeS": null
+      },
+      {
+        "name": "Windward gate",
+        "timeS": null
+      },
+      {
+        "name": "Finish",
+        "timeS": null
+      }
+    ],
+    "endStep": 7332,
+    "leaderboard": [
+      {
+        "position": 1,
+        "id": "greg",
+        "name": "Greg",
+        "status": "racing",
+        "marks": [
+          {
+            "name": "Mark 1",
+            "timeS": null
+          },
+          {
+            "name": "Leeward gate",
+            "timeS": null
+          },
+          {
+            "name": "Windward gate",
+            "timeS": null
+          },
+          {
+            "name": "Finish",
+            "timeS": null
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "id": "player",
+        "name": "Claude Haiku 5.5",
+        "status": "wrecked",
+        "marks": [
+          {
+            "name": "Mark 1",
+            "timeS": null
+          },
+          {
+            "name": "Leeward gate",
+            "timeS": null
+          },
+          {
+            "name": "Windward gate",
+            "timeS": null
+          },
+          {
+            "name": "Finish",
+            "timeS": null
+          }
+        ]
+      }
+    ]
+  }
+}
