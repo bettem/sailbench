@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "sail": {
+      "command": "npx",
+      "args": ["vite-node", "scripts/mcp-server.ts"]
+    }
+  }
+}

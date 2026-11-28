@@ -1,0 +1,288 @@
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #0b3d5c; /* COLORS.deepWater in src/render/colors.ts */
+}
+
+canvas {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  touch-action: none;
+}
+
+.attribution {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  max-width: 100vw;
+  padding: 2px 6px;
+  border-top-left-radius: 6px;
+  background: rgba(11, 30, 44, 0.65);
+  font: 11px sans-serif;
+  color: rgba(255, 255, 255, 0.75);
+  pointer-events: none;
+}
+
+/* --- Toolbar ------------------------------------------------------------ */
+
+.toolbar {
+  position: fixed;
+  left: 50%;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  background: rgba(46, 50, 56, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 1px 0 rgba(255, 255, 255, 0.05) inset;
+  backdrop-filter: blur(8px);
+  user-select: none;
+}
+
+.toolbar-section {
+  display: flex;
+  gap: 2px;
+}
+
+/* Divider between sections. */
+.toolbar-section + .toolbar-section {
+  margin-left: 6px;
+  padding-left: 6px;
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.toolbar-button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #c8cdd3;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease, transform 80ms ease;
+}
+
+.toolbar-button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.toolbar-button:active:not(:disabled) {
+  background: rgba(255, 255, 255, 0.16);
+  transform: scale(0.94);
+}
+
+.toolbar-button[aria-pressed="true"] {
+  background: rgba(95, 212, 196, 0.16);
+  color: #5fd4c4;
+}
+
+.toolbar-button[aria-pressed="true"]:hover {
+  background: rgba(95, 212, 196, 0.24);
+  color: #7fe6d8;
+}
+
+.toolbar-button:focus-visible {
+  outline: 2px solid #5fd4c4;
+  outline-offset: 1px;
+}
+
+.toolbar-button:disabled {
+  color: rgba(200, 205, 211, 0.3);
+  cursor: default;
+}
+
+/* Race timer. */
+.toolbar-readout {
+  display: grid;
+  place-items: center;
+  min-width: 76px;
+  height: 38px;
+  padding: 0 8px;
+  color: #c8cdd3;
+  font: 600 15px ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+.toolbar-readout[data-state="running"] { color: #fff; }
+.toolbar-readout[data-state="finished"] { color: #2fd67b; }
+.toolbar-readout[data-state="wrecked"] { color: #ff5a4f; }
+
+/* Tooltip: shows the button's aria-label above it on hover or keyboard focus. */
+.toolbar-button::after {
+  content: attr(aria-label);
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translate(-50%, 4px);
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: rgba(24, 27, 31, 0.95);
+  color: #fff;
+  font: 500 12px system-ui, -apple-system, "Segoe UI", sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 120ms ease, transform 120ms ease;
+}
+
+.toolbar-button:hover::after,
+.toolbar-button:focus-visible::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  transition-delay: 300ms;
+}
+
+/* Status banner at the top centre (e.g. "Shipwrecked"). */
+.banner {
+  position: fixed;
+  top: calc(20px + env(safe-area-inset-top, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: calc(100vw - 32px);
+  padding: 10px 16px;
+  background: rgba(46, 50, 56, 0.92);
+  border: 1px solid rgba(255, 90, 79, 0.6);
+  border-radius: 10px;
+  color: #fff;
+  font: 600 13px system-ui, -apple-system, "Segoe UI", sans-serif;
+  letter-spacing: 0.02em;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* Live leaderboard, bottom right, above the map credit. */
+.leaderboard {
+  position: fixed;
+  right: calc(16px + env(safe-area-inset-right, 0px));
+  bottom: calc(86px + env(safe-area-inset-bottom, 0px)); /* above the toolbar */
+  max-width: calc(100vw - 32px);
+  padding: 8px 6px 6px;
+  background: rgba(46, 50, 56, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  color: #fff;
+  font: 500 13px system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.leaderboard-scroll { overflow-x: auto; }
+
+.leaderboard table { border-collapse: collapse; }
+
+.leaderboard th {
+  padding: 0 8px 6px;
+  color: #9aa3ad;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.leaderboard td {
+  padding: 5px 8px;
+  white-space: nowrap;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.leaderboard .place { color: #9aa3ad; width: 1.2em; text-align: right; padding-right: 2px; }
+.leaderboard .name { padding-right: 14px; }
+.leaderboard .is-player .name { font-weight: 700; }
+.leaderboard .is-wrecked .name { color: #9aa3ad; text-decoration: line-through; }
+
+/* Traffic lights: green passed, amber next, red to come. */
+.leaderboard .split {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: #6f7883;
+}
+
+.leaderboard .light {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+  vertical-align: 0;
+  background: #ff5a4f;
+  opacity: 0.35;
+}
+
+.leaderboard .split[data-state="passed"] { color: #fff; }
+.leaderboard .split[data-state="passed"] .light { background: #2fd67b; opacity: 1; }
+.leaderboard .split[data-state="next"] .light { background: #ffd23f; opacity: 1; }
+.leaderboard .split[data-state="next"] { color: #ffd23f; }
+.leaderboard .split[data-state="wrecked"] .light { opacity: 1; }
+.leaderboard .split[data-state="wrecked"] { color: #ff5a4f; }
+
+/* Neutral banner (e.g. "Press play"); the red border is for wrecks. */
+.banner[data-tone="info"] { border-color: rgba(95, 212, 196, 0.6); }
+
+/* Ghosts: saved runs sailing alongside. */
+.leaderboard .is-ghost .name { font-style: italic; color: #c9d1da; }
+.leaderboard .tag {
+  margin-left: 2px;
+  padding: 0 5px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 6px;
+  font: 600 9px system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-style: normal;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9aa3ad;
+  vertical-align: 1px;
+}
+
+/* Map chooser in the toolbar. */
+.toolbar-select {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 4px 0 10px;
+  border-radius: 8px;
+  color: #c9d1da;
+}
+.toolbar-select:hover { background: rgba(255, 255, 255, 0.08); }
+.toolbar-select i { font-size: 14px; pointer-events: none; }
+.toolbar-select select {
+  appearance: none;
+  height: 100%;
+  max-width: 240px;
+  padding: 0 22px 0 8px;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font: 600 13px system-ui, -apple-system, "Segoe UI", sans-serif;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.toolbar-select select:focus-visible { outline: 2px solid #5fd4c4; outline-offset: -2px; border-radius: 6px; }
+.toolbar-select select option { color: #111; }
+.toolbar-select::after {
+  content: "";
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-right: 2px solid #9aa3ad;
+  border-bottom: 2px solid #9aa3ad;
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  .toolbar-select select { max-width: 110px; }
+}
